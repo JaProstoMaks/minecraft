@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ server_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ server_name }}</h1>
+        <p class="welcome-text">{{ welcome_message }}</p>
+        
+        <div class="ip-box">
+            <span class="label">IP-адрес сервера:</span>
+            <code id="ip-address">{{ ip_address }}</code>
+            <button class="copy-button" onclick="copyIP()">
+                📋 Копировать
+            </button>
+        </div>
+        <div class="ip-box">
+            <span class="label">Карта мира:</span>
+            <code id="dynmap-address">{{ dynmap }}</code>
+            <button class="copy-button" onclick="openDynmap()">
+                🎈 Открыть
+            </button>
+        </div>
+        
+        <div class="features">
+            <h2>Наши преимущества:</h2>
+            <ul>
+                <li>✨ Новогодний вайб выживания</li>
+                <li>🛡️ Отзывчивые игроки</li>
+                <li>⛏️ Частые ивенты и обновы</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function copyIP() {
+            const ip = document.getElementById('ip-address').innerText;
+            navigator.clipboard.writeText(ip).then(() => {
+                alert('IP-адрес скопирован: ' + ip);
+            }).catch(err => {
+                console.error('Не удалось скопировать текст: ', err);
+            });
+        }
+        
+        function openDynmap() {
+            const urlText = document.getElementById('dynmap-address').innerText.trim();
+            if (!urlText) {
+                alert('Ссылка недоступна');
+                return;
+            }
+            const href = /^https?:\/\//i.test(urlText) ? urlText : 'https://' + urlText;
+            window.open(href, '_blank');
+        }
+    </script>
+</body>
+</html>
